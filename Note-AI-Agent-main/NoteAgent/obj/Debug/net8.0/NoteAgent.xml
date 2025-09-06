@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>NoteAgent</name>
+    </assembly>
+    <members>
+        <member name="M:NoteAgent.Controllers.AccountController.Verify(NoteAgent.DTOs.SendVerificationCodeDto)">
+            <summary>
+            Verifies the user's account by sending a verification code to the provided email.
+            </summary>
+            <param name="model">Contains the user's email address for verification.</param>
+            <returns>
+            Returns 200 OK with the verification result if the email is valid; otherwise, returns 400 Bad Request with model state errors.
+            </returns>
+        </member>
+        <member name="M:NoteAgent.Controllers.AccountController.VerifyCode(System.String,System.String)">
+            <summary>
+            Verifies the code sent to the user's email for account verification.
+            </summary>
+            <param name="code">The verification code sent to the user's email.</param>
+            <param name="email">The user's email address.</param>
+            <returns>
+            Returns 200 OK with the verification result if the code and email are valid; otherwise, returns 400 Bad Request.
+            </returns>
+        </member>
+        <member name="M:NoteAgent.Controllers.AccountController.LoginWithGoogle">
+            <summary>
+            Initiates the Google OAuth2 login flow by redirecting the user to Google's authentication page.
+            </summary>
+            <returns>
+            Redirects to the Google OAuth2 authorization URL.
+            </returns>
+        </member>
+        <member name="M:NoteAgent.Controllers.AccountController.GoogleCallback(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Handles the callback from Google OAuth2 authentication.
+            </summary>
+            <param name="code">The authorization code returned by Google after user authentication.</param>
+            <returns>
+            Redirects to the frontend login callback URL with the access token if successful.
+            Returns BadRequest if the code is missing or authentication fails.
+            </returns>
+        </member>
+        <member name="T:NoteAgent.Migrations.initial_migration">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.initial_migration.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.initial_migration.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.initial_migration.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations.table_added">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.table_added.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.table_added.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.table_added.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations.added_new_column_User_Table">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.added_new_column_User_Table.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.added_new_column_User_Table.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.added_new_column_User_Table.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations.altered_table_UserDoc">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.altered_table_UserDoc.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.altered_table_UserDoc.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.altered_table_UserDoc.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations.Updated_col_UserDocs">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.Updated_col_UserDocs.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.Updated_col_UserDocs.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations.Updated_col_UserDocs.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations._20250807_Added_NewTable_UserDetails">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250807_Added_NewTable_UserDetails.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250807_Added_NewTable_UserDetails.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250807_Added_NewTable_UserDetails.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:NoteAgent.Migrations._20250831_UserDoc_AddedNewCol_ContentCount">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250831_UserDoc_AddedNewCol_ContentCount.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250831_UserDoc_AddedNewCol_ContentCount.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:NoteAgent.Migrations._20250831_UserDoc_AddedNewCol_ContentCount.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

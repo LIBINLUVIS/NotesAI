@@ -1,0 +1,62 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="chat-title">Chat</div>
+    <div class="d-flex align-items-center">
+    <button class="btn btn-danger me-3" *ngIf="showEndNote" (click)="endNote()">End Note</button>
+    <!-- user-profile -->
+     <app-user-profile [profile]="profile" [userEmail]="userEmail"></app-user-profile>
+    </div>
+  </div>
+
+  
+  <!-- <div class="chat-messages"> -->
+    <!-- Example messages -->
+    <!-- <div class="message user">
+      <div class="message-content">Hello! How can I help you?</div>
+    </div>
+    <div class="message me">
+      <div class="message-content">Hi! I have a question about my notes.</div>
+    </div> -->
+
+  <div class="chat-messages">
+  <div *ngFor="let msg of messages">
+    
+    <!-- User Message -->
+    <div *ngIf="msg.from === 'user'" class="d-flex align-items-center">
+      <div class="message user">
+        <div class="message-content" [innerHTML]="msg.content"></div>
+      </div>
+        <button type="button" class="btn btn-primary ms-3" *ngIf="!msg.isLoading && !msg.noteAdded" (click)="addNote(msg.rawContent,msg.buttonCount)">Add Note</button>
+        <button type="button" class="btn btn-primary ms-3" style="cursor:default;" *ngIf="msg.isLoading">Adding...</button>
+        <button type="button" class="btn btn-primary ms-3" [disabled]="msg.noteAdded" *ngIf="msg.noteAdded">Added</button>
+    </div>
+    <!-- Me Message -->
+    <div *ngIf="msg.from === 'me'" class="d-flex justify-content-end">
+      <div class="message me">
+        <div class="message-content" [innerHTML]="msg.content"></div>
+      </div>
+    </div>
+   <!-- loader -->
+     <div *ngIf="msg.from === 'me' && !msg.isResponseLoaded" class="d-flex align-items-center">
+        <!-- <div class="message user"> -->
+            <!-- <div class="message-content">Loading...</div> -->
+             <!-- Example in Angular -->
+            <div class="wave-loader">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+        <!-- </div> -->
+      </div>
+  </div>
+</div>
+    <!-- More messages here -->
+  <!-- </div> -->
+  <div class="chat-input">
+    <input type="text" placeholder="Type your message..." [(ngModel)]="message" >
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
+

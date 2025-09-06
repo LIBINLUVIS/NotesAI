@@ -1,0 +1,6 @@
+@NoteAgent_HostAddress = http://localhost:5073
+
+GET {{NoteAgent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

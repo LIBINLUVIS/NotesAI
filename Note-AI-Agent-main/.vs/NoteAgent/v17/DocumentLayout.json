@@ -1,0 +1,389 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\noteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\noteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\chatagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\chatagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\env\\creds.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\env\\creds.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\interfaces\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\interfaces\\iaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\interfaces\\ichatagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\interfaces\\ichatagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\services\\interfaces\\inoteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\services\\interfaces\\inoteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\models\\userdoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\models\\userdoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\dtos\\sendverificationcodedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\dtos\\sendverificationcodedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\data\\noteaidatacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\data\\noteaidatacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\migrations\\20250520090159_initial_migration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\migrations\\20250520090159_initial_migration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\migrations\\20250520114244_added_new_column_user_table.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\migrations\\20250520114244_added_new_column_user_table.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\migrations\\20250520090455_table_added.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\migrations\\20250520090455_table_added.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\migrations\\20250520174335_altered_table_userdoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\migrations\\20250520174335_altered_table_userdoc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|c:\\users\\libin luvis\\source\\repos\\notes-ai\\note-ai-agent-main\\noteagent\\migrations\\20250521114528_updated_col_userdocs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{780AA9B8-68D0-41CC-9C6A-DF682F873A86}|NoteAgent\\NoteAgent.csproj|solutionrelative:noteagent\\migrations\\20250521114528_updated_col_userdocs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "creds.json",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Env\\creds.json",
+              "RelativeDocumentMoniker": "NoteAgent\\Env\\creds.json",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Env\\creds.json",
+              "RelativeToolTip": "NoteAgent\\Env\\creds.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-16T07:35:46.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IChatAgent.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\IChatAgent.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\Interfaces\\IChatAgent.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\IChatAgent.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\Interfaces\\IChatAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-16T07:35:36.711Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\AccountService.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\AccountService.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\AccountService.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\AccountService.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAYwHIAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:15:52.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ChatAgent.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\ChatAgent.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\ChatAgent.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\ChatAgent.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\ChatAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T06:59:35.727Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "INoteService.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\INoteService.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\Interfaces\\INoteService.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\INoteService.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\Interfaces\\INoteService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T05:58:26.154Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NoteService.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\NoteService.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\NoteService.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\NoteService.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\NoteService.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAALUAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T05:58:51.393Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "NoteAgent\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\appsettings.Development.json",
+              "RelativeToolTip": "NoteAgent\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-20T05:51:34.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IAccountService.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\IAccountService.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Services\\Interfaces\\IAccountService.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Services\\Interfaces\\IAccountService.cs",
+              "RelativeToolTip": "NoteAgent\\Services\\Interfaces\\IAccountService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAYAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:15:36.199Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "NoteAgent\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAADwvyEAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:10:48.227Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\appsettings.json",
+              "RelativeDocumentMoniker": "NoteAgent\\appsettings.json",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\appsettings.json",
+              "RelativeToolTip": "NoteAgent\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-20T05:51:30.66Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Controllers\\ChatController.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "NoteAgent\\Controllers\\ChatController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T06:59:55.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "20250521114528_Updated_col_UserDocs.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250521114528_Updated_col_UserDocs.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Migrations\\20250521114528_Updated_col_UserDocs.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250521114528_Updated_col_UserDocs.cs",
+              "RelativeToolTip": "NoteAgent\\Migrations\\20250521114528_Updated_col_UserDocs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T11:45:29.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UserDoc.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Models\\UserDoc.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Models\\UserDoc.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Models\\UserDoc.cs",
+              "RelativeToolTip": "NoteAgent\\Models\\UserDoc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T08:36:37.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20250520174335_altered_table_UserDoc.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520174335_altered_table_UserDoc.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Migrations\\20250520174335_altered_table_UserDoc.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520174335_altered_table_UserDoc.cs",
+              "RelativeToolTip": "NoteAgent\\Migrations\\20250520174335_altered_table_UserDoc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T17:43:35.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Program.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Program.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Program.cs",
+              "RelativeToolTip": "NoteAgent\\Program.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAowB4AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T05:52:02.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Models\\User.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Models\\User.cs",
+              "RelativeToolTip": "NoteAgent\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T08:36:05.198Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SendVerificationCodeDto.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\DTOs\\SendVerificationCodeDto.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\DTOs\\SendVerificationCodeDto.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\DTOs\\SendVerificationCodeDto.cs",
+              "RelativeToolTip": "NoteAgent\\DTOs\\SendVerificationCodeDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:14:33.348Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "20250520114244_added_new_column_User_Table.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520114244_added_new_column_User_Table.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Migrations\\20250520114244_added_new_column_User_Table.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520114244_added_new_column_User_Table.cs",
+              "RelativeToolTip": "NoteAgent\\Migrations\\20250520114244_added_new_column_User_Table.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T11:42:44.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "NoteAIDataContext.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Data\\NoteAIDataContext.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Data\\NoteAIDataContext.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Data\\NoteAIDataContext.cs",
+              "RelativeToolTip": "NoteAgent\\Data\\NoteAIDataContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAA0wA8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T07:09:18.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "20250520090455_table_added.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520090455_table_added.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Migrations\\20250520090455_table_added.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520090455_table_added.cs",
+              "RelativeToolTip": "NoteAgent\\Migrations\\20250520090455_table_added.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:04:55.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "20250520090159_initial_migration.cs",
+              "DocumentMoniker": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520090159_initial_migration.cs",
+              "RelativeDocumentMoniker": "NoteAgent\\Migrations\\20250520090159_initial_migration.cs",
+              "ToolTip": "C:\\Users\\Libin Luvis\\source\\repos\\Notes-AI\\Note-AI-Agent-main\\NoteAgent\\Migrations\\20250520090159_initial_migration.cs",
+              "RelativeToolTip": "NoteAgent\\Migrations\\20250520090159_initial_migration.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T09:01:59.786Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

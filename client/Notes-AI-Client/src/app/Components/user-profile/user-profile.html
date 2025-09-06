@@ -1,0 +1,10 @@
+    <div class="user-profile">
+      <div (click)="showLogoutDropdown()">
+      <img *ngIf="profile!==''" [src]="profile" alt="User" class="profile-pic">
+      <span *ngIf="userEmail!==''" class="user-name" style="color: black;">{{ userEmail }}</span>
+     <span class="dropdown-arrow ms-1">&#9662;</span>
+      </div>
+    <div class="logout-dropdown" *ngIf="dropdownVisible">
+    <button (click)="logout()" class="button">Logout</button>
+    </div>
+    </div>

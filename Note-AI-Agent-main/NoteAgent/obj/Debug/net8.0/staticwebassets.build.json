@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "5XO5nXupiTl3PLoXlXU6SEIrW+aiMwah8NSIE4DPFcs=",
+  "Source": "NoteAgent",
+  "BasePath": "_content/NoteAgent",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

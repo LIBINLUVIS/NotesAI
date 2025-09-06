@@ -1,0 +1,32 @@
+.profile-pic {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+.user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+.logout-dropdown{
+  position: absolute;
+  top: 100%; 
+  right: 0; 
+//   color: white;
+//   background-color:red;
+  border-radius: 6px;
+  padding: 5px;
+  z-index: 1000; 
+}
+.logout-dropdown .button{
+    color: white;
+    background-color: red;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
