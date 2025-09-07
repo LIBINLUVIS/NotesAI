@@ -26,7 +26,7 @@ namespace NoteAgent.Services
         public AccountService(NoteAIDataContext noteContext,IHttpClientFactory httpClientFactory,IConfiguration config)
         {
             _noteContext = noteContext;
-            _sendGridClient = new SendGridClient("");
+            _sendGridClient = new SendGridClient("SG.DUMMYKEY1234567890abcdefghijklmnopqrstuvwx.yzABCDEFGHIJKLMNOpqrstuvwxyz1234567890");
             _httpClientFactory = httpClientFactory;
             _config = config;
         }
