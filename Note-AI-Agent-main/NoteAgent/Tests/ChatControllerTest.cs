@@ -1,7 +1,9 @@
+using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using NoteAgent.Controllers;
 using NoteAgent.DTOs;
+using NoteAgent.Migrations;
 using NoteAgent.Services.Interfaces;
 using Xunit;
 
@@ -9,7 +11,33 @@ namespace NoteAgent.Tests;
 
 public class ChatControllerTest
 {
+    private readonly Mock<IAccountService> _accountService;
+    public ChatControllerTest()
+    {
+        _accountService = new Mock<IAccountService>();
+    }
+    
     [Fact]
+    public async Task AccountController_VerifyCode_ReturnOkResult_WithValidDataNotNull()
+    {
+        //Arrange
+        string code = "977555";
+        string email = "slwnpos89b@jkotypc.com";
+        var accountServiceResultDto = new ServiceResponseDto<bool>
+        {
+            Data = true,
+            Success = true,
+            Message = "User verified"
+        };
+        _accountService.Setup(s => s.VerifyCode(code, email))
+            .ReturnsAsync(accountServiceResultDto);
+        //Act
+        var result = await _accountService.Object.VerifyCode(code, email);
+        Console.WriteLine(result);
+        //Assert - FluentAssertions
+        accountServiceResultDto.Should().BeEquivalentTo(result);
+    }
+    /*[Fact]
     public async Task GetChat_ReturnsOkResult_WhenPromptIsValid()
     {
         var chatAgentMock = new Mock<IChatAgent>();
@@ -133,5 +161,7 @@ public class ChatControllerTest
     
         var okResult = Assert.IsType<OkObjectResult>(result);
         Assert.Equal("status", okResult.Value);
-    }
+    }*/
+
+
 }

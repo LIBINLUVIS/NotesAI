@@ -105,22 +105,22 @@ public async Task<IActionResult> GoogleCallback([FromQuery] string code,Cancella
     var finalUrl = $"{appRedirectUrl}?access_token={tokenResponse.Data.AccessToken}&&profile={tokenResponse.Data.UserProfile}";
     return Redirect(finalUrl);
 }
-        
-        [AllowAnonymous]
-        [HttpPost("validate-token")]
-        public IActionResult ValidateToken([FromBody] string token)
-        {
-            return Ok(accountService.ValidateToken(token));
-        }
-        
-        [Authorize]
-        [HttpGet("user-info")]
-        public async Task<IActionResult> GetUserProfileInfo()
-        {
-            var userId = Convert.ToInt32(HttpContext.Items["UserId"]);
-            var userName = Convert.ToString(HttpContext.Items["Email"]);
-            return Ok(await accountService.UserInfo(userId, userName));
-        }
+
+    [AllowAnonymous]
+    [HttpPost("validate-token")]
+    public IActionResult ValidateToken([FromBody] string token)
+    {
+       return Ok(accountService.ValidateToken(token));
+    }
+                
+    [Authorize]
+    [HttpGet("user-info")]
+    public async Task<IActionResult> GetUserProfileInfo()
+    {
+        var userId = Convert.ToInt32(HttpContext.Items["UserId"]);
+        var userName = Convert.ToString(HttpContext.Items["Email"]);
+        return Ok(await accountService.UserInfo(userId, userName));
+    }
 
 
     }

@@ -17,6 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <PackageReference Include="FluentAssertions" Version="8.6.0" />
         <PackageReference Include="Google.Apis.Docs.v1" Version="1.69.0.3736" />
         <PackageReference Include="Google.Apis.Drive.v3" Version="1.69.0.3778" />
         <PackageReference Include="Markdig" Version="0.41.3" />
@@ -32,6 +33,7 @@
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
         <PackageReference Include="Microsoft.SemanticKernel" Version="1.51.0" />
         <PackageReference Include="Microsoft.SemanticKernel.Agents.Core" Version="1.51.0" />
         <PackageReference Include="Microsoft.SemanticKernel.Connectors.Ollama" Version="1.60.0-alpha" />

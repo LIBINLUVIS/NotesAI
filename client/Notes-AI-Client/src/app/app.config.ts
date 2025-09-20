@@ -7,6 +7,7 @@ import { AuthTokenInterceptor } from './core/Interceptors/auth-token.interceptor
 import { AccountService } from './core/services/account.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr';
+import { provideMarkdown } from 'ngx-markdown';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,6 +19,7 @@ export const appConfig: ApplicationConfig = {
     ),
     {provide:HTTP_INTERCEPTORS, useClass: AuthTokenInterceptor, multi: true},
     provideAnimations(),
-    provideToastr()
+    provideToastr(),
+    provideMarkdown()
   ]
 };

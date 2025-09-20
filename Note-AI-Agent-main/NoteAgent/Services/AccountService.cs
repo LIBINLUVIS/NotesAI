@@ -92,14 +92,14 @@ namespace NoteAgent.Services
 
         }
 
-        public async Task<ServiceResponseDto<string>> VerifyCode(string code,string email)
+        public async Task<ServiceResponseDto<bool>> VerifyCode(string code,string email)
         {
             var user_record = await _noteContext.Users.Where(x => x.UserName == email && x.VerificationCode == code).FirstOrDefaultAsync();
             if (user_record == null)
             {
-                return new ServiceResponseDto<string>
+                return new ServiceResponseDto<bool>
                 {
-                    Data = email,
+                    Data = false,
                     Message = "Invalid code",
                     Success = false
                 };
@@ -109,8 +109,8 @@ namespace NoteAgent.Services
                 user_record.IsVerified = true;
                 await _noteContext.SaveChangesAsync();
 
-                return new ServiceResponseDto<string>{
-                    Data = email,
+                return new ServiceResponseDto<bool>{
+                    Data = false,
                     Message = "User verified",
                     Success = true
                 };
@@ -215,7 +215,7 @@ namespace NoteAgent.Services
             var tokenValidationParameters = AuthServerTokenConfiguration.GetTokenValidationParams(_config);
             SecurityToken validatedToken;
             ClaimsPrincipal principal = tokenHandler.ValidateToken(authToken, tokenValidationParameters, out validatedToken);
-            if (principal != null)
+            if (!authToken.IsNullOrEmpty() && principal != null)
             {
                 string email = principal.FindFirstValue("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress");
                 if (email == null)

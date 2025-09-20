@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild, AfterViewChecked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccountService } from '../../core/services/account.service';
 import { ChatService } from '../../core/services/chat.service';
-import { MarkdownModule } from 'ngx-markdown';
+import { MarkdownModule, MarkdownService } from 'ngx-markdown';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, map, Observable, of } from 'rxjs';
 import { UserProfile } from '../../Components/user-profile/user-profile';
@@ -13,23 +13,27 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.html',
-  imports: [CommonModule,FormsModule,UserProfile],
+  imports: [CommonModule, FormsModule, UserProfile, MarkdownModule],
   styleUrls: ['./chat.scss']
 })
-export class Chat {
+export class Chat implements AfterViewChecked {
+  @ViewChild('messagesContainer') messagesContainer!: ElementRef;
+  
   dropdownOpen = true;
   message = '';
-  messages:any[] = [
-    // { from: 'user', content: 'Hello! How can I help you?' },
-    // { from: 'me', content: 'Hi! I have a question about my notes.' }
-  ];
-  profile:string='';
-  userEmail:string='';
-  isLoading:boolean = false;
-  showEndNote:boolean = false;
-  buttonCount:number=0;
-  constructor(private accountService:AccountService, 
-    private chatService:ChatService,private cdr: ChangeDetectorRef,private toastr: ToastrService) {}
+  messages: any[] = [];
+  profile: string = '';
+  userEmail: string = '';
+  isLoading: boolean = false;
+  showEndNote: boolean = false;
+  buttonCount: number = 0;
+  
+  constructor(
+    private accountService: AccountService, 
+    private chatService: ChatService,
+    private cdr: ChangeDetectorRef,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     //load user profile
@@ -64,27 +68,71 @@ export class Chat {
     this.dropdownOpen = false;
   }
 
-  sendMessage() {
+  ngAfterViewChecked(): void {
+    this.scrollToBottom();
+  }
+
+  scrollToBottom(): void {
+    try {
+      if (this.messagesContainer) {
+        this.messagesContainer.nativeElement.scrollTop = this.messagesContainer.nativeElement.scrollHeight;
+      }
+    } catch (err) {
+      console.error('Error scrolling to bottom:', err);
+    }
+  }
+
+  trackByMessageId(index: number, message: any): any {
+    return message.msgId || message.buttonCount || index;
+  }
+
+  sendSuggestion(suggestion: string): void {
+    this.message = suggestion;
+    this.sendMessage();
+  }
+
+  sendMessage(): void {
+    if (!this.message.trim() || this.isLoading) return;
+    
     this.isLoading = true;
     const trimmedMessage = this.message.trim();
     this.buttonCount++;
-    this.messages.push({ from: 'me', content: trimmedMessage,rawContent:trimmedMessage,msgId:this.buttonCount,isResponseLoaded:false });
+    this.messages.push({ 
+      from: 'me', 
+      content: trimmedMessage, 
+      rawContent: trimmedMessage, 
+      msgId: this.buttonCount, 
+      isResponseLoaded: false 
+    });
     this.message = '';
-    this.cdr.detectChanges(); // Ensure the view updates immediately
-    //here the loader comes
+    this.cdr.detectChanges();
+    
     this.chatService.sendMessage(trimmedMessage).subscribe({
-      next:(response)=>{
-        if(response.success){
+      next: (response) => {
+        if (response.success) {
           this.isLoading = false;
           const userChat = this.messages.find(m => m.msgId === this.buttonCount);
-          if(userChat){
+          if (userChat) {
             userChat.isResponseLoaded = true;
           }
-          this.messages.push({ from: 'user', content: response.data,rawContent:response.data, buttonCount: this.buttonCount,noteAdded:false,isLoading:false});
-          this.cdr.detectChanges(); // Ensure the view updates immediately
+          this.messages.push({ 
+            from: 'user', 
+            content: response.data, 
+            rawContent: response.data, 
+            buttonCount: this.buttonCount, 
+            noteAdded: false, 
+            isLoading: false 
+          });
+          this.cdr.detectChanges();
         }
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.toastr.error('Failed to send message. Please try again.');
+        console.error('Error sending message:', error);
+        this.cdr.detectChanges();
       }
-    })
+    });
   }
 
   addNote(msg:string,buttonCount:number){     
