@@ -469,7 +469,6 @@ C:/Users/Libin Luvis/source/repos/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debu
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/xunit.execution.dotnet.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Markdig.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/obj/Debug/net8.0/NoteAgent.sourcelink.json
-/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Env/creds.json
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Microsoft.TestPlatform.CoreUtilities.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll
@@ -545,3 +544,5 @@ C:/Users/Libin Luvis/source/repos/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debu
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll
 /Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/FluentAssertions.dll
+/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Env/creds.json
+/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/bin/Debug/net8.0/Env/markdown_regex.json

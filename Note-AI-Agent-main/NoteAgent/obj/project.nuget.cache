@@ -148,16 +148,6 @@
   ],
   "logs": [
     {
-      "code": "NU1801",
-      "level": "Warning",
-      "message": "Unable to load the service index for source https://api.nuget.org/v3/index.json.",
-      "projectPath": "/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/NoteAgent.csproj",
-      "warningLevel": 1,
-      "filePath": "/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/NoteAgent.csproj",
-      "libraryId": "NUnit",
-      "targetGraphs": []
-    },
-    {
       "code": "NU1602",
       "level": "Warning",
       "message": "NUnit.Mocks 2.6.4 does not provide an inclusive lower bound for dependency NUnit. NUnit 2.5.7.10213 was resolved instead.",
@@ -168,15 +158,6 @@
       "targetGraphs": [
         "net8.0"
       ]
-    },
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
-      "projectPath": "/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/NoteAgent.csproj",
-      "warningLevel": 1,
-      "filePath": "/Users/libinluvis/Developer/Notes-AI/Note-AI-Agent-main/NoteAgent/NoteAgent.csproj",
-      "targetGraphs": []
     },
     {
       "code": "NU1701",

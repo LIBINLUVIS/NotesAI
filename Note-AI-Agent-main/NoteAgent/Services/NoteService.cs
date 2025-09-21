@@ -4,17 +4,13 @@ using Google.Apis.Docs.v1.Data;
 using Google.Apis.Drive.v3;
 using Google.Apis.Drive.v3.Data;
 using Google.Apis.Services;
-using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using NoteAgent.Data;
 using NoteAgent.DTOs;
 using NoteAgent.Models;
 using NoteAgent.Services.Interfaces;
-using System.Net;
-using System.Reflection.Metadata;
-using Markdig;
-using Markdig.Syntax;
-using Range = Moq.Range;
+using System.Text.RegularExpressions;
+using System.Text.Json;
 
 namespace NoteAgent.Services
 {
@@ -23,373 +19,480 @@ namespace NoteAgent.Services
         //private readonly GoogleCredential _creadential;
         private readonly GoogleCredential _creadential;
         private readonly NoteAIDataContext _noteContext;
+        private readonly List<(Regex regex, string replacement)> _markdownRegexPatterns = new();
+
         public NoteService(GoogleCredential creadential,NoteAIDataContext context)
         {
             _creadential = creadential;
             _noteContext = context;
         }
 
-        public async Task<ServiceResponseDto<string>> AddNote(string userName, string Content)
+        private void LoadMarkdownRegexPatterns()
         {
-            var creadential = GoogleCredential.FromAccessToken("");
-            var docsService = new DocsService(new BaseClientService.Initializer
+            var regexFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Env", "markdown_regex.json");
+            if (!System.IO.File.Exists(regexFilePath))
             {
-                HttpClientInitializer = creadential,
-                ApplicationName = "NotesAI"
-            });
-            
-            var driveService = new DriveService(new BaseClientService.Initializer
-            {
-                HttpClientInitializer = creadential,
-                ApplicationName = "NotesAI"
-            });
-
-            //// Create a new Google Doc
-            //var newDoc = new Google.Apis.Docs.v1.Data.Document { Title = $"NoteAI - {DateTime.UtcNow}" };
-            //Google.Apis.Docs.v1.Data.Document createdDoc = await docsService.Documents.Create(newDoc).ExecuteAsync();
-            //// create a new document and share with user
-            //var docInfo = ShareDocwithUser(createdDoc.DocumentId, userName);
-
-            // checking the user is having an not ended doc 
-            var userDoc = await _noteContext.UserDocs.Where(x => x.UserName == userName && x.IsEnded == false).FirstOrDefaultAsync();
-            if (userDoc != null)
-            {
-                // Step 1: Get the latest state of the document
-                var document = await docsService.Documents.Get(userDoc.DocId).ExecuteAsync();
-                int endIndex = 1; // default
-                if (document.Body?.Content?.Count > 0)
-                {
-                    var lastElement = document.Body.Content[^1]; // ^1 = last element
-                    endIndex = lastElement.EndIndex ?? endIndex;
-                    Console.WriteLine(endIndex);
-                }
-                var requests = new List<Request>
-            {
-            new Request
-            {
-                InsertText = new InsertTextRequest
-                {
-                    Text = $"\n {Content} \n",
-                    Location = new Location
-                    {
-                        Index = endIndex-1
-                    }
-                }
+                _markdownRegexPatterns.Clear();
+                return;
             }
-            };
-
-                var batchUpdateRequest = new BatchUpdateDocumentRequest { Requests = requests };
-                try
-                {
-                    var response = await docsService.Documents.BatchUpdate(batchUpdateRequest, userDoc.DocId).ExecuteAsync();
-                    return new ServiceResponseDto<string>
-                    {
-                        Data = userDoc.DocId,
-                        Message = "Document created and updated successfully",
-                        Success = true
-                    };
-                }
-                catch (Exception ex)
-                {
-                    return new ServiceResponseDto<string>
-                    {
-                        Data = ex.Message,
-                        Message = "Error in document creation and updation",
-                        Success = false
-                    };
-                }
-            }
-            else
-            {
-                // Create a new Google Doc
-                var newDoc1 = new Google.Apis.Docs.v1.Data.Document { Title = $"NoteAI - {DateTime.UtcNow}" };
-                Google.Apis.Docs.v1.Data.Document createdDoc1 = await docsService.Documents.Create(newDoc1).ExecuteAsync();
-                // create a new document and share with user
-                var docInfo1 = ShareDocwithUser(createdDoc1.DocumentId, userName);
-
-
-                // Step 1: Get the latest state of the document
-                var document1 = await docsService.Documents.Get(createdDoc1.DocumentId).ExecuteAsync();
-                int endIndex = 1; // default
-                if (document1.Body?.Content?.Count > 0)
-                {
-                    var lastElement = document1.Body.Content[^1]; // ^1 = last element
-                    endIndex = lastElement.EndIndex ?? endIndex;
-                    Console.WriteLine(endIndex);
-                }
-                var requests = new List<Request>
-            {
-            new Request
-            {
-                InsertText = new InsertTextRequest
-                {
-                    Text = $"\n {Content} \n",
-                    Location = new Location
-                    {
-                        Index = endIndex-1
-                    }
-                }
-            }
-            };
-
-                var batchUpdateRequest = new BatchUpdateDocumentRequest { Requests = requests };
-                try
-                {
-                    var response = await docsService.Documents.BatchUpdate(batchUpdateRequest, createdDoc1.DocumentId).ExecuteAsync();
-                    // save the doc info to the database
-                    var userDocObj = new UserDoc
-                    {
-                        DocId = createdDoc1.DocumentId,
-                        CreatedOn = DateTime.UtcNow,
-                        DocTitle = $"NoteAI - {DateTime.UtcNow}",
-                        IsEnded = false,
-                        UserName = userName,
-
-                    };
-                    await _noteContext.UserDocs.AddAsync(userDocObj);
-                    await _noteContext.SaveChangesAsync();
-
-                    return new ServiceResponseDto<string>
-                    {
-                        Data = createdDoc1.DocumentId,
-                        Message = "Document created and updated successfully",
-                        Success = true
-                    };
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex);
-                    return new ServiceResponseDto<string>
-                    {
-                        Data = ex.Message,
-                        Message = "Error in document creation and updation",
-                        Success = false
-                    };
-                }
-
-
-
-            }
-
-
-
+            var json = System.IO.File.ReadAllText(regexFilePath);
+            var patterns = JsonSerializer.Deserialize<List<MarkdownRegexPattern>>(json);
+            if (patterns != null)
+                _markdownRegexPatterns.AddRange(patterns.Select(p => (new Regex(@p.Pattern, RegexOptions.Multiline), p.Replacement)));
         }
 
-        public async Task<ServiceResponseDto<string>> Add(int userId,string Content,string userName)
+        private string ConvertMarkdownToHtml(string markdown)
         {
-            if (userId == 0)
-                return null;
-            var accessToken = await _noteContext.UserDetails.AsNoTracking().Where(user => user.UserId == userId).Select(u=>u.AccessToken)
-                .FirstOrDefaultAsync();
-            var userCredential = accessToken;
-            var credential = GoogleCredential.FromAccessToken(userCredential);
-            //intialize the doc and drive services
-            var docsService = new DocsService(new BaseClientService.Initializer
+            if (_markdownRegexPatterns.Count == 0)
+                LoadMarkdownRegexPatterns();
+                
+            string html = markdown;
+            foreach (var (regex, replacement) in _markdownRegexPatterns)
             {
-                HttpClientInitializer = credential,
-                ApplicationName = "NoteTaker App"
-            });
+                html = regex.Replace(html, replacement);
+            }
+            // Wrap list items in <ul> if any <li> present
+            if (html.Contains("<li>", StringComparison.Ordinal))
+                html = Regex.Replace(html, "(<li>.*?</li>)", "<ul>$1</ul>", RegexOptions.Singleline);
+            return html;
+        }
 
-            var driveService = new DriveService(new BaseClientService.Initializer
+        private class MarkdownRegexPattern
+        {
+            public string Pattern { get; set; } = string.Empty;
+            public string Replacement { get; set; } = string.Empty;
+        }
+
+        private class MarkdownSection
+        {
+            public string Text { get; init; } = string.Empty;
+            public string Style { get; init; } = string.Empty;
+            public int StartIndex { get; init; }
+            public int EndIndex { get; init; }
+        }
+
+        private List<Request> CreateMarkdownFormatRequests(string content, int startIndex)
+        {
+            var requests = new List<Request>();
+            var sections = new List<MarkdownSection>();
+
+            // Headers (e.g., # Heading 1, ## Heading 2)
+            var headerPattern = @"^(#{1,6})\s+(.+)$";
+            var matches = Regex.Matches(content, headerPattern, RegexOptions.Multiline);
+            foreach (Match match in matches)
             {
-                HttpClientInitializer = credential,
-                ApplicationName = "NoteTaker App"
-            });
+                var level = match.Groups[1].Length;
+                var headerText = match.Groups[2].Value;
+                var headerStart = startIndex + content.IndexOf(match.Value, StringComparison.Ordinal);
+                
+                sections.Add(new MarkdownSection
+                {
+                    Text = headerText,
+                    StartIndex = headerStart + match.Groups[1].Length + 1,
+                    EndIndex = headerStart + match.Value.Length,
+                    Style = $"HEADING_{level}"
+                });
+
+                content = content.Replace(match.Value, new string(' ', match.Value.Length), StringComparison.Ordinal);
+            }
+
+            // Bold (e.g., **text**)
+            var boldPattern = @"\*\*(.*?)\*\*";
+            matches = Regex.Matches(content, boldPattern);
+            foreach (Match match in matches)
+            {
+                var boldText = match.Groups[1].Value;
+                var textStart = startIndex + content.IndexOf(match.Value, StringComparison.Ordinal) + 2;
+                
+                sections.Add(new MarkdownSection
+                {
+                    Text = boldText,
+                    StartIndex = textStart,
+                    EndIndex = textStart + boldText.Length,
+                    Style = "BOLD"
+                });
+            }
+
+            // Italic (e.g., *text*)
+            var italicPattern = @"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)";
+            matches = Regex.Matches(content, italicPattern);
+            foreach (Match match in matches)
+            {
+                var italicText = match.Groups[1].Value;
+                var textStart = startIndex + content.IndexOf(match.Value, StringComparison.Ordinal) + 1;
+                
+                sections.Add(new MarkdownSection
+                {
+                    Text = italicText,
+                    StartIndex = textStart,
+                    EndIndex = textStart + italicText.Length,
+                    Style = "ITALIC"
+                });
+            }
+
+            foreach (var section in sections)
+            {
+                var request = new Request();
+                
+                if (section.Style.StartsWith("HEADING_", StringComparison.Ordinal))
+                {
+                    var level = int.Parse(section.Style.AsSpan(8), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture);
+                    request.UpdateParagraphStyle = new UpdateParagraphStyleRequest
+                    {
+                        ParagraphStyle = new ParagraphStyle
+                        {
+                            NamedStyleType = $"HEADING_{level}",
+                            SpaceAbove = new Dimension { Magnitude = 10, Unit = "PT" },
+                            SpaceBelow = new Dimension { Magnitude = 10, Unit = "PT" }
+                        },
+                        Fields = "namedStyleType,spaceAbove,spaceBelow",
+                        Range = new Google.Apis.Docs.v1.Data.Range
+                        {
+                            StartIndex = section.StartIndex,
+                            EndIndex = section.EndIndex
+                        }
+                    };
+                }
+                else if (section.Style is "BOLD" or "ITALIC")
+                {
+                    request.UpdateTextStyle = new UpdateTextStyleRequest
+                    {
+                        TextStyle = new TextStyle
+                        {
+                            Bold = section.Style == "BOLD",
+                            Italic = section.Style == "ITALIC"
+                        },
+                        Fields = section.Style.ToLower(),
+                        Range = new Google.Apis.Docs.v1.Data.Range
+                        {
+                            StartIndex = section.StartIndex,
+                            EndIndex = section.EndIndex
+                        }
+                    };
+                }
+
+                requests.Add(request);
+            }
+
+            return requests;
+        }
+
+        public async Task<ServiceResponseDto<string>> AddNote(string userName, string content)
+        {
             try
             {
-                // checking the user is having an not ended doc 
-                var userDoc = await _noteContext.UserDocs.Where(x => x.UserName == userName && x.IsEnded == false).FirstOrDefaultAsync();
-                if (userDoc == null)
+                var credential = GoogleCredential.FromAccessToken("");
+                var docsService = new DocsService(new BaseClientService.Initializer
                 {
-                    
-            //create a new google doc
-            var fileMetadata = new Google.Apis.Drive.v3.Data.File
-            {
-                Name = "NoteAI - " + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss"),
-                MimeType = "application/vnd.google-apps.document"
-            };
+                    HttpClientInitializer = credential,
+                    ApplicationName = "NotesAI"
+                });
 
-            var request = driveService.Files.Create(fileMetadata);
-            request.Fields = "id"; // We just need the doc ID
+                var userDoc = await _noteContext.UserDocs
+                    .Where(x => x.UserName == userName && x.IsEnded == false)
+                    .FirstOrDefaultAsync();
 
-            var file = await request.ExecuteAsync();
-            string documentId = file.Id;
-
-            Console.WriteLine($"New Doc Created. Doc ID: {documentId}");
-            
-            //write content to the doc
-            var textToInsert = Content;
-
-            var insertRequest = new BatchUpdateDocumentRequest
-            {
-                Requests = new[]
+                if (userDoc != null)
                 {
-                    new Request
-                    {
-                        InsertText = new InsertTextRequest
-                        {
-                            Text =$"1. {textToInsert}" ,
-                            Location = new Location
-                            {
-                                Index = 1 // Insert at start. To append, use doc end index.
-                            }
-                        }
-                    }
-                }
-            };
-            
-            await docsService.Documents.BatchUpdate(insertRequest, documentId).ExecuteAsync();
-            // save the doc info to the database
-            var userDocObj = new UserDoc
-            {
-                DocId = documentId,
-                CreatedOn = DateTime.UtcNow,
-                DocTitle = $"NoteAI - {DateTime.UtcNow}",
-                IsEnded = false,
-                UserName = userName,
-                ContentCount = 1
-            };
-            await _noteContext.UserDocs.AddAsync(userDocObj);
-            await _noteContext.SaveChangesAsync();
-                }
-                else
-                {
-                    
                     var document = await docsService.Documents.Get(userDoc.DocId).ExecuteAsync();
-                    var contentCount = await _noteContext.UserDocs.AsNoTracking()
-                        .Where(x => x.DocId == document.DocumentId).Select(c=>c.ContentCount).FirstOrDefaultAsync();
-                    
-                    int endIndex = 1; // default
-                    if (document.Body?.Content?.Count > 0)
+                    int endIndex = 1;
+                    if (document?.Body?.Content?.Count > 0)
                     {
-                        var lastElement = document.Body.Content[^1]; // ^1 = last element
+                        var lastElement = document.Body.Content[^1];
                         endIndex = lastElement.EndIndex ?? endIndex;
-                        Console.WriteLine(endIndex);
                     }
+
+                    string htmlContent = ConvertMarkdownToHtml(content);
                     var requests = new List<Request>
                     {
                         new Request
                         {
                             InsertText = new InsertTextRequest
                             {
-                                Text = $"\n\n{contentCount+1}. {Content}\n",
-                                Location = new Location
-                                {
-                                    Index = endIndex-1
-                                }
+                                Text = $"\n {htmlContent} \n",
+                                Location = new Location { Index = endIndex - 1 }
                             }
                         }
                     };
 
                     var batchUpdateRequest = new BatchUpdateDocumentRequest { Requests = requests };
-                    try
+                    await docsService.Documents.BatchUpdate(batchUpdateRequest, userDoc.DocId).ExecuteAsync();
+                    return new ServiceResponseDto<string>
                     {
-                        var response = await docsService.Documents.BatchUpdate(batchUpdateRequest, userDoc.DocId).ExecuteAsync();
-                        var userDocObj = await _noteContext.UserDocs.Where(x=>x.DocId == userDoc.DocId && x.IsEnded==false).FirstOrDefaultAsync();
-                        userDocObj.ContentCount += 1;
-                        userDocObj.UpdatedOn = DateTime.UtcNow;
-                        await _noteContext.SaveChangesAsync();
-                        return new ServiceResponseDto<string>
-                        {
-                            Data = userDoc.DocId,
-                            Message = "Document created and updated successfully",
-                            Success = true
-                        };
-                    }
-                    catch (Exception ex)
-                    {
-                        return new ServiceResponseDto<string>
-                        {
-                            Data = ex.Message,
-                            Message = "Error in document creation and updation",
-                            Success = false
-                        };
-                    }
+                        Data = userDoc?.DocId ?? string.Empty,
+                        Message = "Document updated successfully",
+                        Success = true
+                    };
                 }
 
-            
-            return new ServiceResponseDto<string>
-            {
-                Data = "",
-                Message = "Note Added Successfully",
-                Success = true
-            };
+                var newDoc = new Document { Title = $"NoteAI - {DateTime.UtcNow:yyyyMMdd_HHmmss}" };
+                var createdDoc = await docsService.Documents.Create(newDoc).ExecuteAsync();
+                
+                if (createdDoc?.DocumentId == null)
+                    throw new InvalidOperationException("Failed to create document");
+
+                // Share document with user
+                await ShareDocwithUser(createdDoc.DocumentId, userName);
+
+                var convertedContent = ConvertMarkdownToHtml(content);
+                var initialRequests = new List<Request>
+                {
+                    new Request
+                    {
+                        InsertText = new InsertTextRequest
+                        {
+                            Text = $"\n {convertedContent} \n",
+                            Location = new Location { Index = 1 }
+                        }
+                    }
+                };
+
+                var initialBatchUpdate = new BatchUpdateDocumentRequest { Requests = initialRequests };
+                await docsService.Documents.BatchUpdate(initialBatchUpdate, createdDoc.DocumentId).ExecuteAsync();
+
+                var userDocObj = new UserDoc
+                {
+                    DocId = createdDoc.DocumentId,
+                    CreatedOn = DateTime.UtcNow,
+                    DocTitle = newDoc.Title ?? $"NoteAI - {DateTime.UtcNow:yyyyMMdd_HHmmss}",
+                    IsEnded = false,
+                    UserName = userName,
+                    ContentCount = 1
+                };
+                await _noteContext.UserDocs.AddAsync(userDocObj);
+                await _noteContext.SaveChangesAsync();
+
+                return new ServiceResponseDto<string>
+                {
+                    Data = createdDoc.DocumentId,
+                    Message = "Document created successfully",
+                    Success = true
+                };
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex);
                 return new ServiceResponseDto<string>
                 {
-                   Data = ex.Message,
-                   Message = "Error in document creation and updation",
-                   Success = false
+                    Data = string.Empty,
+                    Message = $"Error: {ex.Message}",
+                    Success = false
+                };
+            }
+        }
+
+        public async Task<ServiceResponseDto<string>> Add(int userId, string content, string userName)
+        {
+            if (userId == 0)
+                return new ServiceResponseDto<string> 
+                { 
+                    Success = false, 
+                    Message = "Invalid user ID",
+                    Data = string.Empty 
+                };
+
+            var accessToken = await _noteContext.UserDetails.AsNoTracking()
+                .Where(user => user.UserId == userId)
+                .Select(u => u.AccessToken)
+                .FirstOrDefaultAsync();
+
+            var credential = GoogleCredential.FromAccessToken(accessToken);
+            var docsService = new DocsService(new BaseClientService.Initializer
+            {
+                HttpClientInitializer = credential,
+                ApplicationName = "NoteTaker App"
+            });
+
+            try
+            {
+                var userDoc = await _noteContext.UserDocs
+                    .Where(x => x.UserName == userName && x.IsEnded == false)
+                    .FirstOrDefaultAsync();
+
+                if (userDoc == null)
+                {
+                    // Create new document
+                    var newDoc = new Document { Title = $"NoteAI - {DateTime.UtcNow:yyyyMMdd_HHmmss}" };
+                    var createdDoc = await docsService.Documents.Create(newDoc).ExecuteAsync();
+                    string documentId = createdDoc.DocumentId;
+
+                    // Prepare text insertion with numbering
+                    var insertText = $"1. {content}\n";
+                    var requests = new List<Request>
+                    {
+                        new Request
+                        {
+                            InsertText = new InsertTextRequest
+                            {
+                                Text = insertText,
+                                Location = new Location { Index = 1 }
+                            }
+                        }
+                    };
+
+                    // Add Markdown formatting requests
+                    requests.AddRange(CreateMarkdownFormatRequests(content, 3)); // 3 is the offset for "1. "
+
+                    var batchUpdateRequest = new BatchUpdateDocumentRequest { Requests = requests };
+                    await docsService.Documents.BatchUpdate(batchUpdateRequest, documentId).ExecuteAsync();
+
+                    // Save to database
+                    var userDocObj = new UserDoc
+                    {
+                        DocId = documentId,
+                        CreatedOn = DateTime.UtcNow,
+                        DocTitle = newDoc.Title,
+                        IsEnded = false,
+                        UserName = userName,
+                        ContentCount = 1
+                    };
+                    await _noteContext.UserDocs.AddAsync(userDocObj);
+                    await _noteContext.SaveChangesAsync();
+
+                    return new ServiceResponseDto<string>
+                    {
+                        Data = documentId,
+                        Message = "Document created with formatted content",
+                        Success = true
+                    };
+                }
+                else
+                {
+                    var document = await docsService.Documents.Get(userDoc.DocId).ExecuteAsync();
+                    var contentCount = await _noteContext.UserDocs.AsNoTracking()
+                        .Where(x => x.DocId == document.DocumentId)
+                        .Select(c => c.ContentCount)
+                        .FirstOrDefaultAsync();
+
+                    int endIndex = 1;
+                    if (document.Body?.Content?.Count > 0)
+                    {
+                        var lastElement = document.Body.Content[^1];
+                        endIndex = lastElement.EndIndex ?? endIndex;
+                    }
+
+                    // Prepare text insertion with numbering
+                    var insertText = $"\n\n{contentCount + 1}. {content}\n";
+                    var requests = new List<Request>
+                    {
+                        new Request
+                        {
+                            InsertText = new InsertTextRequest
+                            {
+                                Text = insertText,
+                                Location = new Location { Index = endIndex - 1 }
+                            }
+                        }
+                    };
+
+                    // Calculate the starting index for formatting
+                    // Account for newlines and numbering
+                    var formatStartIndex = endIndex + 2 + (contentCount + 1).ToString().Length + 2;
+                    requests.AddRange(CreateMarkdownFormatRequests(content, formatStartIndex));
+
+                    var batchUpdateRequest = new BatchUpdateDocumentRequest { Requests = requests };
+                    await docsService.Documents.BatchUpdate(batchUpdateRequest, userDoc.DocId).ExecuteAsync();
+
+                    // Update document metadata
+                    var userDocObj = await _noteContext.UserDocs
+                        .Where(x => x.DocId == userDoc.DocId && x.IsEnded == false)
+                        .FirstOrDefaultAsync();
+                    if (userDocObj != null)
+                    {
+                        userDocObj.ContentCount += 1;
+                        userDocObj.UpdatedOn = DateTime.UtcNow;
+                        await _noteContext.SaveChangesAsync();
+                    }
+
+                    return new ServiceResponseDto<string>
+                    {
+                        Data = userDoc.DocId,
+                        Message = "Document updated with formatted content",
+                        Success = true
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new ServiceResponseDto<string>
+                {
+                    Data = ex.Message,
+                    Message = "Error processing document",
+                    Success = false
                 };
             }
 
+        }
+
+        public async Task<ServiceResponseDto<bool>> GetNoteStatus(string userName)
+        {
+            bool? isNoteEnded = await _noteContext.UserDocs
+                .Where(x => x.UserName == userName && x.IsEnded == false)
+                .AnyAsync();
+
+            return new ServiceResponseDto<bool>
+            {
+                Data = isNoteEnded ?? false,
+                Message = isNoteEnded == true ? "User not Ended the Note" : "User Ended the Note",
+                Success = true
+            };
         }
 
         public async Task<ServiceResponseDto<string>> EndNote(string userName)
         {
             try
             {
-                var userDocObj = await _noteContext.UserDocs.Where(x => x.UserName == userName && x.IsEnded==false).FirstOrDefaultAsync();
-                if (userDocObj != null)
-                {
-                    userDocObj.IsEnded = true;
-                    userDocObj.UpdatedOn = DateTime.UtcNow;
-                    await _noteContext.SaveChangesAsync();
-                }
+                var userDocObj = await _noteContext.UserDocs
+                    .Where(x => x.UserName == userName && x.IsEnded == false)
+                    .FirstOrDefaultAsync();
+                
+                if (userDocObj == null)
+                    return new ServiceResponseDto<string>
+                    {
+                        Data = string.Empty,
+                        Message = "No active document found",
+                        Success = false
+                    };
+
+                userDocObj.IsEnded = true;
+                userDocObj.UpdatedOn = DateTime.UtcNow;
+                await _noteContext.SaveChangesAsync();
 
                 return new ServiceResponseDto<string>
                 {
-                    Data = userDocObj.DocId,
+                    Data = userDocObj.DocId ?? string.Empty,
                     Message = "Document ended successfully",
                     Success = true
                 };
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 return new ServiceResponseDto<string>
                 {
-                    Data = null,
+                    Data = string.Empty,
                     Message = ex.Message,
                     Success = false
                 };
             }
         }
 
-        public async Task<ServiceResponseDto<bool>> GetNoteStatus(string userName)
-        {
-            bool isNoteEnded = await _noteContext.UserDocs.Where(x => x.UserName == userName && x.IsEnded == false)
-                .AnyAsync();
-            if (isNoteEnded)
-            {
-                return new ServiceResponseDto<bool>
-                {
-                    Data = true,
-                    Message = "User not Ended the Note",
-                    Success = true
-                };
-            }
-            else
-            {
-                return new ServiceResponseDto<bool>
-                {
-                    Data = false,
-                    Message = "User Ended the Note",
-                    Success = true
-                };
-            }
-        }
-
-        public async Task<ServiceResponseDto<byte[]>> DownloadGoogleDoc(string docId,int userId)
+        public async Task<ServiceResponseDto<byte[]>> DownloadGoogleDoc(string docId, int userId)
         {
             try
             {
-                var url = $"https://docs.google.com/document/d/{docId}/export?format=docx";
-                var accessToken = await _noteContext.UserDetails.AsNoTracking().Where(user => user.UserId == userId).Select(u=>u.AccessToken)
+                var accessToken = await _noteContext.UserDetails.AsNoTracking()
+                    .Where(user => user.UserId == userId)
+                    .Select(u => u.AccessToken)
                     .FirstOrDefaultAsync();
-                /*var userCredential = accessToken;
-                var credential = GoogleCredential.FromAccessToken(userCredential);*/
+
+                if (string.IsNullOrEmpty(accessToken))
+                    return new ServiceResponseDto<byte[]>
+                    {
+                        Data = new byte[0],
+                        Message = "User not authorized",
+                        Success = false
+                    };
+
+                var url = $"https://docs.google.com/document/d/{docId}/export?format=docx";
                 using var httpClient = new HttpClient();
                 httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {accessToken}");
                 var response = await httpClient.GetAsync(url);
@@ -397,47 +500,46 @@ namespace NoteAgent.Services
                 if (!response.IsSuccessStatusCode)
                     return new ServiceResponseDto<byte[]>
                     {
-                        Data = null,
-                        Message = "Error in fetching the google document",
+                        Data = new byte[0],
+                        Message = "Error fetching document",
                         Success = false
                     };
 
                 var content = await response.Content.ReadAsByteArrayAsync();
-
-                // ✅ Return as file, not wrapped in DTO
-                /*return File(content, "application/pdf", $"document-{docId}.pdf");*/
                 return new ServiceResponseDto<byte[]>
                 {
-                   Data = content,
-                   Message = "Document exported successfully!",
-                   Success = true
+                    Data = content,
+                    Message = "Document exported successfully!",
+                    Success = true
                 };
             }
             catch (Exception ex)
             {
                 return new ServiceResponseDto<byte[]>
                 {
-                  Data = null,
-                  Message = "Server Error",
-                  Success = false
+                    Data = new byte[0],
+                    Message = $"Server Error: {ex.Message}",
+                    Success = false
                 };
             }
         }
 
-        private async Task ShareDocwithUser(string docId,string userName)
+        private async Task ShareDocwithUser(string docId, string userName)
         {
+            if (string.IsNullOrEmpty(docId) || string.IsNullOrEmpty(userName))
+                return;
+
             var driveService = new DriveService(new BaseClientService.Initializer
             {
                 HttpClientInitializer = _creadential,
                 ApplicationName = "NotesAI"
             });
 
-            // Share the document with a specific email
             var permission = new Permission
             {
                 Type = "user",
                 Role = "writer",
-                EmailAddress = userName // TODO: Replace with actual user email
+                EmailAddress = userName
             };
 
             await driveService.Permissions.Create(permission, docId).ExecuteAsync();
