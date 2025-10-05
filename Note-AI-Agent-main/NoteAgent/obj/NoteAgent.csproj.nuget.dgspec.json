@@ -103,6 +103,10 @@
               "target": "Package",
               "version": "[1.60.0-alpha, )"
             },
+            "Microsoft.SemanticKernel.Connectors.OpenAI": {
+              "target": "Package",
+              "version": "[1.51.0, )"
+            },
             "Moq": {
               "target": "Package",
               "version": "[4.20.72, )"

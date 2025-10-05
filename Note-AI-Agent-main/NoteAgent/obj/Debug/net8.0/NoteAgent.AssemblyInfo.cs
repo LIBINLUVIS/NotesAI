@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NoteAgent")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+012c1caadb2529a7fe08d421845cf2b415a625b0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cab358a5eb0e4c866ee9e6b7ccd794f4dbb3540b")]
 [assembly: System.Reflection.AssemblyProductAttribute("NoteAgent")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NoteAgent")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

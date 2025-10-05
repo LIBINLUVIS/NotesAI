@@ -21,9 +21,12 @@ var builder = WebApplication.CreateBuilder(args);
 var deploymentName = builder.Configuration["Azure:OpenAI:DeploymentName"];
 var apiKey = builder.Configuration["Azure:OpenAI:ApiKey"];
 var endpoint = builder.Configuration["Azure:OpenAI:Endpoint"];
-//adding the kernal to the container
-builder.Services.AddKernel().AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey);
-/*builder.Services.AddKernel().AddOllamaChatCompletion(modelId: "llama3.2:1b", endpoint: new Uri("http://localhost:11434"));*/
+
+// Configure both Azure OpenAI and Ollama
+builder.Services.AddKernel()
+    .AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey)
+    .AddOllamaChatCompletion(modelId: "llama2", endpoint: new Uri("http://localhost:11434"));
+
 builder.Services.AddSingleton<ChatHistoryAgentThread>();
 
 #region
@@ -32,8 +35,11 @@ builder.Services.AddDbContext<NoteAIDataContext>(options => options.UseSqlServer
 #endregion
 
 builder.Services.AddScoped<IChatAgent, ChatAgent>();
+builder.Services.AddScoped<IImageAnalysisAgent, ImageAnalysisAgent>();
+builder.Services.AddScoped<IOcrService, OcrService>();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<OllamaClient>();
 builder.Services.AddHttpClient();
 #region GoogleAPI Credentials
 builder.Services.AddSingleton<GoogleCredential>(creds =>
@@ -103,4 +109,3 @@ app.UseUserDetailMiddleware();
 
 app.MapControllers();
 app.Run();
-
